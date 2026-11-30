@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style Spy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="Style Spy" class="logo">
+      <div>
+        <h1>Style Spy</h1>
+        <span id="page-domain" class="domain-label">Inspecting...</span>
+      </div>
+    </div>
+    <button id="refresh-btn" class="icon-btn" title="Re-scan page" aria-label="Re-scan page">↻</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="inspect">Inspect</button>
+    <button class="tab-btn" data-tab="kits">Saved Kits <span id="kits-count" class="badge">0</span></button>
+  </nav>
+
+  <main id="tab-inspect" class="tab-content active">
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Colours</h2>
+        <span class="hint">Click swatch to copy HEX</span>
+      </div>
+      <div id="colors-list" class="colors-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>Fonts</h2>
+        <span class="hint">Click to copy</span>
+      </div>
+      <div id="fonts-list" class="fonts-list"></div>
+    </section>
+
+    <section class="section save-section">
+      <h2>Save Style Kit</h2>
+      <div class="save-row">
+        <input type="text" id="kit-name-input" placeholder="e.g. Acme Brand Kit" maxlength="50">
+        <button id="save-kit-btn" class="btn primary">Save</button>
+      </div>
+    </section>
+  </main>
+
+  <main id="tab-kits" class="tab-content">
+    <div id="kits-list" class="kits-list"></div>
+    <div id="empty-kits" class="empty-state hidden">
+      No saved style kits yet. Inspect a website and save its styles!
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden">Copied!</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
